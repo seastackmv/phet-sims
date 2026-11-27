@@ -27,6 +27,7 @@ import multiSelectionSoundPlayerFactory from '../../../tambo/js/multiSelectionSo
 import type TSoundPlayer from '../../../tambo/js/TSoundPlayer.js';
 import Tandem from '../../../tandem/js/Tandem.js';
 import ColorConstants from '../ColorConstants.js';
+import ModernTheme from '../ModernTheme.js';
 import type GroupItemOptions from '../GroupItemOptions.js';
 import { getGroupItemNodes } from '../GroupItemOptions.js';
 import RadioButtonGroupFocusListener from '../RadioButtonGroupFocusListener.js';
@@ -135,7 +136,7 @@ export default class RectangularRadioButtonGroup<T> extends FlowBox {
       mouseAreaYDilation: 0,
       radioButtonOptions: {
         baseColor: ColorConstants.LIGHT_BLUE,
-        cornerRadius: 4,
+        cornerRadius: ModernTheme.BUTTON_CORNER_RADIUS,
         xMargin: 5,
         yMargin: 5,
         xAlign: 'center',

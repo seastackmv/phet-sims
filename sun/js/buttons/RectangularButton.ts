@@ -21,8 +21,10 @@ import Color from '../../../scenery/js/util/Color.js';
 import LinearGradient from '../../../scenery/js/util/LinearGradient.js';
 import PaintColorProperty from '../../../scenery/js/util/PaintColorProperty.js';
 import type TPaint from '../../../scenery/js/util/TPaint.js';
+import ModernTheme from '../ModernTheme.js';
 import ButtonInteractionState from './ButtonInteractionState.js';
 import type ButtonModel from './ButtonModel.js';
+import ModernButtonAppearanceStrategy from './ModernButtonAppearanceStrategy.js';
 import ButtonNode, { type ButtonNodeOptions } from './ButtonNode.js';
 import type RadioButtonInteractionState from './RadioButtonInteractionState.js';
 import { type TButtonAppearanceStrategyOptions } from './TButtonAppearanceStrategy.js';
@@ -115,7 +117,7 @@ export default class RectangularButton extends ButtonNode {
 
       stroke: null, // null by default, which will cause a stroke to be derived from the base color
       lineWidth: 0.5,
-      cornerRadius: 4,
+      cornerRadius: ModernTheme.BUTTON_CORNER_RADIUS,
 
       leftTopCornerRadius: null,
       rightTopCornerRadius: null,
@@ -124,7 +126,7 @@ export default class RectangularButton extends ButtonNode {
 
       // Class that determines the button's appearance for the values of interactionStateProperty.
       // See RectangularButton.ThreeDAppearanceStrategy for an example of the interface required.
-      buttonAppearanceStrategy: RectangularButton.ThreeDAppearanceStrategy
+      buttonAppearanceStrategy: ModernButtonAppearanceStrategy
     }, providedOptions );
 
     if ( !options.content ) {

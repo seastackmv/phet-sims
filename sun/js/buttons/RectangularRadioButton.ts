@@ -26,6 +26,7 @@ import type TSoundPlayer from '../../../tambo/js/TSoundPlayer.js';
 import EventType from '../../../tandem/js/EventType.js';
 import Tandem from '../../../tandem/js/Tandem.js';
 import ColorConstants from '../ColorConstants.js';
+import ModernTheme from '../ModernTheme.js';
 import ButtonModel from './ButtonModel.js';
 import RadioButtonInteractionState from './RadioButtonInteractionState.js';
 import RadioButtonInteractionStateProperty from './RadioButtonInteractionStateProperty.js';
@@ -115,6 +116,30 @@ export default class RectangularRadioButton<T> extends RectangularButton {
       tandem: Tandem.REQUIRED,
       tandemNameSuffix: 'RadioButton'
     }, providedOptions );
+
+    // Modern theme: the classic light-blue radio buttons become white tiles that get a teal outline and a light teal
+    // tint when selected. Colors that a simulation chose explicitly are kept.
+    const appearanceOptions = { ...options.buttonAppearanceStrategyOptions };
+    if ( ModernTheme.isClassicButtonColor( options.baseColor ) ) {
+      options.baseColor = ModernTheme.ACCENT_TINT;
+      if ( !appearanceOptions.deselectedFill ) {
+        appearanceOptions.deselectedFill = Color.WHITE;
+      }
+    }
+    if ( ModernTheme.isNearBlack( appearanceOptions.selectedStroke ) ) {
+      appearanceOptions.selectedStroke = ModernTheme.ACCENT;
+      appearanceOptions.selectedLineWidth = Math.max( 2, appearanceOptions.selectedLineWidth || 0 );
+    }
+    if ( ModernTheme.isNeutralOutline( appearanceOptions.deselectedStroke ) ) {
+      appearanceOptions.deselectedStroke = ModernTheme.SLATE_8;
+    }
+    if ( appearanceOptions.deselectedButtonOpacity === 0.6 ) {
+      appearanceOptions.deselectedButtonOpacity = 1;
+    }
+    options.buttonAppearanceStrategyOptions = appearanceOptions;
+    if ( options.contentAppearanceStrategyOptions && options.contentAppearanceStrategyOptions.deselectedContentOpacity === 0.6 ) {
+      options.contentAppearanceStrategyOptions = { ...options.contentAppearanceStrategyOptions, deselectedContentOpacity: 0.75 };
+    }
 
     // ButtonModel is responsible for enabledProperty, so propagate enabledPropertyOptions.
     // tandem is also propagated because we want enabledProperty to appear as a child of this button.

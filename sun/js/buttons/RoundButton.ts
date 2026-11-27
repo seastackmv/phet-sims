@@ -23,6 +23,7 @@ import RadialGradient from '../../../scenery/js/util/RadialGradient.js';
 import type TPaint from '../../../scenery/js/util/TPaint.js';
 import ButtonInteractionState from './ButtonInteractionState.js';
 import type ButtonModel from './ButtonModel.js';
+import ModernButtonAppearanceStrategy from './ModernButtonAppearanceStrategy.js';
 import ButtonNode, { type ButtonNodeOptions } from './ButtonNode.js';
 import type RadioButtonInteractionState from './RadioButtonInteractionState.js';
 import { type TButtonAppearanceStrategyOptions } from './TButtonAppearanceStrategy.js';
@@ -86,7 +87,7 @@ export default class RoundButton extends ButtonNode {
 
       // Class that determines the button's appearance for the values of interactionStateProperty.
       // See RoundButton.ThreeDAppearanceStrategy for an example of the interface required.
-      buttonAppearanceStrategy: RoundButton.ThreeDAppearanceStrategy
+      buttonAppearanceStrategy: ModernButtonAppearanceStrategy
     }, providedOptions );
 
     if ( !options.content ) {

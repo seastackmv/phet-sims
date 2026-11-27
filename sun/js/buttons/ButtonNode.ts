@@ -39,6 +39,7 @@ import type TColor from '../../../scenery/js/util/TColor.js';
 import type TPaint from '../../../scenery/js/util/TPaint.js';
 import Utterance, { TAlertable } from '../../../utterance-queue/js/Utterance.js';
 import ColorConstants from '../ColorConstants.js';
+import ModernTheme from '../ModernTheme.js';
 import ButtonInteractionState from './ButtonInteractionState.js';
 import type ButtonModel from './ButtonModel.js';
 import type TButtonAppearanceStrategy from './TButtonAppearanceStrategy.js';
@@ -184,7 +185,7 @@ export default class ButtonNode extends Sizable( Voicing( Node ) ) {
           content.opacity = enabled ? 1 : SceneryConstants.DISABLED_OPACITY;
         }
       },
-      disabledColor: ColorConstants.LIGHT_GRAY,
+      disabledColor: ModernTheme.SLATE_3,
 
       // pdom
       tagName: 'button',
@@ -223,7 +224,7 @@ export default class ButtonNode extends Sizable( Voicing( Node ) ) {
     this.content = options.content;
     this.buttonModel = buttonModel;
 
-    this._settableBaseColorProperty = new PaintColorProperty( options.baseColor );
+    this._settableBaseColorProperty = new PaintColorProperty( ModernTheme.buttonBaseColor( options.baseColor ) );
     this._disabledColorProperty = new PaintColorProperty( options.disabledColor );
     this._accessibleContextResponse = options.accessibleContextResponse;
 
@@ -366,7 +367,7 @@ export default class ButtonNode extends Sizable( Voicing( Node ) ) {
   /**
    * Sets the base color, which is the main background fill color used for the button.
    */
-  public setBaseColor( baseColor: TColor ): void { this._settableBaseColorProperty.paint = baseColor; }
+  public setBaseColor( baseColor: TColor ): void { this._settableBaseColorProperty.paint = ModernTheme.buttonBaseColor( baseColor ); }
 
   public set baseColor( baseColor: TColor ) { this.setBaseColor( baseColor ); }
 

@@ -16,6 +16,7 @@ import Path from '../../scenery/js/nodes/Path.js';
 import Tandem from '../../tandem/js/Tandem.js';
 import BooleanRectangularToggleButton, { type BooleanRectangularToggleButtonOptions } from './buttons/BooleanRectangularToggleButton.js';
 import ButtonNode from './buttons/ButtonNode.js';
+import ModernTheme from './ModernTheme.js';
 
 // constants
 const SYMBOL_RELATIVE_WIDTH = 0.6; // width of +/- symbols relative to button sideLength (see options)
@@ -40,7 +41,7 @@ export default class ExpandCollapseButton extends BooleanRectangularToggleButton
       sideLength: 25,
 
       // BooleanRectangularToggleButtonOptions
-      stroke: 'black',
+      stroke: null, // modern theme: outline derived from the base color (was 'black')
       touchAreaXDilation: 5,
       touchAreaYDilation: 5,
 
@@ -50,7 +51,7 @@ export default class ExpandCollapseButton extends BooleanRectangularToggleButton
     }, providedOptions );
 
     // BooleanRectangularToggleButtonOptions that are controlled by ExpandCollapseButton
-    options.cornerRadius = 0.1 * options.sideLength;
+    options.cornerRadius = 0.25 * options.sideLength; // modern theme: rounder (was 0.1 * sideLength)
     options.xMargin = RELATIVE_X_MARGIN * options.sideLength;
     options.yMargin = options.xMargin;
     options.buttonAppearanceStrategy = ButtonNode.FlatAppearanceStrategy;
@@ -86,7 +87,8 @@ export default class ExpandCollapseButton extends BooleanRectangularToggleButton
     const expandedPropertyObserver = ( expanded: boolean ) => {
 
       //TODO use PhetColorScheme.RED_COLORBLIND, see https://github.com/phetsims/sun/issues/485
-      this.baseColor = expanded ? 'rgb( 255, 85, 0 )' : 'rgb( 0, 179, 0 )';
+      // Modern theme: slate when expanded ('-'), accent when collapsed ('+'); was orange and green
+      this.baseColor = expanded ? ModernTheme.SLATE_11 : ModernTheme.ACCENT;
 
       this.setPDOMAttribute( 'aria-expanded', expanded );
     };
