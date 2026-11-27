@@ -1,0 +1,33 @@
+This repository combines several projects from PhET Interactive Simulations,
+University of Colorado Boulder (https://phet.colorado.edu), with modifications.
+Each top-level folder keeps the LICENSE file of the project it came from, and
+that file governs the folder's contents.
+
+- Simulations and simulation-specific libraries are licensed under the GNU
+  General Public License version 3 (GPL-3.0). This includes alpha-decay,
+  balloons-and-static-electricity, build-an-atom, charges-and-fields,
+  circuit-construction-kit-common, circuit-construction-kit-dc, collision-lab,
+  nuclear-decay-common, resistance-in-a-wire, rutherford-scattering, shred and
+  tappi. See for example collision-lab/LICENSE.
+
+- The shared libraries and build tools are licensed under the MIT License. This
+  includes assert, axon, babel, bamboo, brand, chipper, dot, griddle, joist,
+  kite, perennial-alias, phet-core, phetcommon, phetmarks,
+  query-string-machine, scenery, scenery-phet, sun, tambo, tandem, twixt,
+  utterance-queue, vegas and vibe. See for example sun/LICENSE.
+
+- sherpa contains third-party libraries, each under its own license; see
+  sherpa/LICENSE, sherpa/lib/license.json and sherpa/licenses/.
+
+- Graphics and sounds created by PhET are licensed under the Creative Commons
+  Attribution 4.0 International license (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/. Some media have their own
+  terms, recorded in the license.json file next to them.
+
+Because the simulations are GPL-3.0, the combined work (including the built
+HTML files in dist/) is distributed under GPL-3.0. The modifications made in
+this repository are offered under the same license as the file they modify
+(MIT for library files, GPL-3.0 for simulation files); new files in the MIT
+libraries (for example sun/js/ModernTheme.ts) are MIT licensed.
+
+The modifications are listed in README.md and in the git history.
