@@ -31,6 +31,7 @@ import type TPaint from '../../scenery/js/util/TPaint.js';
 import multiSelectionSoundPlayerFactory from '../../tambo/js/multiSelectionSoundPlayerFactory.js';
 import type TSoundPlayer from '../../tambo/js/TSoundPlayer.js';
 import Tandem from '../../tandem/js/Tandem.js';
+import ModernTheme from './ModernTheme.js';
 import { TAlertable } from '../../utterance-queue/js/Utterance.js';
 
 type SelfOptions = {
@@ -150,10 +151,22 @@ export default class AquaRadioButton<T> extends WidthSizable( Voicing( Node ) ) 
 
     this.value = value;
 
+    // Modern theme: the default light-blue selection becomes a solid accent circle with a white dot, and black outlines
+    // become slate. Colors that a simulation chose explicitly are kept.
+    const usesDefaultSelectedColor = options.selectedColor === 'rgb( 143, 197, 250 )';
+    const selectedStroke = usesDefaultSelectedColor && ModernTheme.isNearBlack( options.stroke ) ? ModernTheme.ACCENT : ModernTheme.controlStroke( options.stroke );
+    if ( usesDefaultSelectedColor ) {
+      options.selectedColor = ModernTheme.ACCENT;
+      if ( ModernTheme.isNearBlack( options.centerColor ) ) {
+        options.centerColor = 'white';
+      }
+    }
+    options.stroke = ModernTheme.controlStroke( options.stroke );
+
     // selected Node
     const selectedNode = new Node();
-    const innerCircle = new Circle( options.radius / 3, { fill: options.centerColor } );
-    const outerCircleSelected = new Circle( options.radius, { fill: options.selectedColor, stroke: options.stroke } );
+    const innerCircle = new Circle( options.radius / ( usesDefaultSelectedColor ? 2.5 : 3 ), { fill: options.centerColor } );
+    const outerCircleSelected = new Circle( options.radius, { fill: options.selectedColor, stroke: selectedStroke } );
     const selectedCircleButton = new Node( {
       children: [ outerCircleSelected, innerCircle ]
     } );

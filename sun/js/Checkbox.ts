@@ -14,7 +14,7 @@ import type { TReadOnlyProperty } from '../../axon/js/TReadOnlyProperty.js';
 import validate from '../../axon/js/validate.js';
 import type Bounds2 from '../../dot/js/Bounds2.js';
 import { m3 } from '../../dot/js/Matrix3.js';
-import type Shape from '../../kite/js/Shape.js';
+import Shape from '../../kite/js/Shape.js';
 import InstanceRegistry from '../../phet-core/js/documentation/InstanceRegistry.js';
 import optionize from '../../phet-core/js/optionize.js';
 import type StrictOmit from '../../phet-core/js/types/StrictOmit.js';
@@ -37,6 +37,7 @@ import EventType from '../../tandem/js/EventType.js';
 import PhetioObject from '../../tandem/js/PhetioObject.js';
 import Tandem from '../../tandem/js/Tandem.js';
 import Utterance, { type TAlertable } from '../../utterance-queue/js/Utterance.js';
+import ModernTheme from './ModernTheme.js';
 import SunUtil from './SunUtil.js';
 
 // constants
@@ -93,6 +94,13 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
   private readonly checkedNode: Path;
   private readonly uncheckedNode: Path;
   private readonly disposeCheckbox: () => void;
+
+  // Modern theme: a rounded box that fills with the accent color and shows a check mark when checked. The classic
+  // icon paths above are kept (unpainted) so that the layout is unchanged.
+  private readonly modernBox: Rectangle;
+  private readonly modernCheck: Path;
+  private _checkboxColor: TPaint;
+  private _checkboxColorBackground: TPaint;
 
   // We need to record if the mouse/touch areas are customized, so that we can avoid overwriting them.
   // public for use by CheckboxConstraint only!
@@ -177,7 +185,27 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
     } );
     this.checkedNode.translation = this.uncheckedNode.translation;
 
-    const checkboxNode = new Node( { children: [ this.backgroundNode, this.checkedNode, this.uncheckedNode ] } );
+    // Modern theme: draw a rounded box and a check mark in place of the classic icon paths
+    this._checkboxColor = options.checkboxColor;
+    this._checkboxColorBackground = options.checkboxColorBackground;
+    this.backgroundNode.fill = null;
+    this.checkedNode.fill = null;
+    this.uncheckedNode.fill = null;
+    const boxBounds = this.uncheckedNode.bounds.eroded( options.boxWidth * 0.06 );
+    const boxRadius = boxBounds.width * 0.24;
+    this.modernBox = new Rectangle( boxBounds, boxRadius, boxRadius, {
+      lineWidth: Math.max( 1, options.boxWidth * 0.07 )
+    } );
+    this.modernCheck = new Path( new Shape()
+      .moveTo( boxBounds.minX + boxBounds.width * 0.24, boxBounds.minY + boxBounds.height * 0.52 )
+      .lineTo( boxBounds.minX + boxBounds.width * 0.42, boxBounds.minY + boxBounds.height * 0.70 )
+      .lineTo( boxBounds.minX + boxBounds.width * 0.77, boxBounds.minY + boxBounds.height * 0.31 ), {
+      lineWidth: boxBounds.width * 0.13,
+      lineCap: 'round',
+      lineJoin: 'round'
+    } );
+
+    const checkboxNode = new Node( { children: [ this.backgroundNode, this.checkedNode, this.uncheckedNode, this.modernBox, this.modernCheck ] } );
 
     // put a rectangle on top of everything to prevent dead zones when clicking
     const rectangle = new Rectangle( {} );
@@ -240,6 +268,7 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
     const multilink = new Multilink( [ property, displayOnlyProperty ], ( checked, displayOnly ) => {
       this.checkedNode.visible = checked;
       this.uncheckedNode.visible = !checked;
+      this.updateModernAppearance();
 
       checkboxNode.visible = !displayOnly;
 
@@ -282,6 +311,8 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
       this.backgroundNode.dispose();
       this.uncheckedNode.dispose();
       this.checkedNode.dispose();
+      this.modernBox.dispose();
+      this.modernCheck.dispose();
       checkboxNode.dispose();
       fireListener.dispose();
 
@@ -310,7 +341,10 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
   /**
    * Sets the background color of the checkbox.
    */
-  public setCheckboxColorBackground( value: TPaint ): void { this.backgroundNode.fill = value; }
+  public setCheckboxColorBackground( value: TPaint ): void {
+    this._checkboxColorBackground = value;
+    this.updateModernAppearance();
+  }
 
   public set checkboxColorBackground( value: TPaint ) { this.setCheckboxColorBackground( value ); }
 
@@ -319,12 +353,15 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
   /**
    * Gets the background color of the checkbox.
    */
-  public getCheckboxColorBackground(): TPaint { return this.backgroundNode.fill; }
+  public getCheckboxColorBackground(): TPaint { return this._checkboxColorBackground; }
 
   /**
    * Sets the color of the checkbox.
    */
-  public setCheckboxColor( value: TPaint ): void { this.checkedNode.fill = this.uncheckedNode.fill = value; }
+  public setCheckboxColor( value: TPaint ): void {
+    this._checkboxColor = value;
+    this.updateModernAppearance();
+  }
 
   public set checkboxColor( value: TPaint ) { this.setCheckboxColor( value ); }
 
@@ -333,7 +370,23 @@ export default class Checkbox extends WidthSizable( Voicing( Node ) ) {
   /**
    * Gets the color of the checkbox.
    */
-  public getCheckboxColor(): TPaint { return this.checkedNode.fill; }
+  public getCheckboxColor(): TPaint { return this._checkboxColor; }
+
+  /**
+   * Modern theme: checked boxes are filled with the checkbox color (black becomes the accent color) and show a check
+   * mark in the background color; unchecked boxes show the background color with a thin outline (black becomes slate).
+   */
+  private updateModernAppearance(): void {
+    const checked = this.checkedNode.visible;
+    const isDefaultColor = ModernTheme.isNearBlack( this._checkboxColor );
+    const fillColor = isDefaultColor ? ModernTheme.ACCENT : this._checkboxColor;
+    const outlineColor = isDefaultColor ? ModernTheme.CONTROL_BORDER : this._checkboxColor;
+    this.modernBox.fill = checked ? fillColor : this._checkboxColorBackground;
+    this.modernBox.stroke = checked ? fillColor : outlineColor;
+    const background = ModernTheme.resolveColor( this._checkboxColorBackground );
+    this.modernCheck.stroke = background && background.a > 0 ? this._checkboxColorBackground : 'white';
+    this.modernCheck.visible = checked;
+  }
 
   public override setMouseArea( area: Shape | Bounds2 | null ): this {
     if ( !this._isSettingAreas ) {
