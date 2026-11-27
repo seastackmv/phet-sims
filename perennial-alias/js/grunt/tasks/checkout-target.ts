@@ -1,0 +1,27 @@
+// Copyright 2024-2026, University of Colorado Boulder
+
+/**
+ * Check out a specific branch/SHA for a simulation and all of its declared dependencies
+ * --repo : repository name where package.json should be read from
+ * --target : the branch/SHA to check out
+ * --branch : alias for --target
+ *
+ * @author Michael Kauzmann (PhET Interactive Simulations)
+ */
+import assert from 'assert';
+import { assertIsValidDependencyName } from '../../common/assertIsValidDependencyName.js';
+import getOption from './util/getOption.js';
+import { Checkout } from '../../common/Checkout.js';
+
+( async () => {
+  const repo = getOption( 'repo' );
+
+  assert( repo, 'Requires specifying a repository with --repo={{REPOSITORY}}' );
+  assert( !( getOption( 'target' ) && getOption( 'branch' ) ), '--target and --branch are the same option, only use one.' );
+  const target = getOption( 'target' ) || getOption( 'branch' );
+  assert( target, 'Requires specifying a branch/SHA with --target={{BRANCH}}' );
+
+  assertIsValidDependencyName( repo );
+
+  await ( await Checkout.getReleaseBranchCheckout( repo, target ) ).update();
+} )();

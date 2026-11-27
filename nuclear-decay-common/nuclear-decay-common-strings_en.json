@@ -1,0 +1,727 @@
+{
+  "nuclear-decay-common.title": {
+    "value": "Nuclear Decay Common"
+  },
+  "resetNucleus": {
+    "value": "Reset Nucleus"
+  },
+  "nuclearEquation": {
+    "value": "Nuclear Equation"
+  },
+  "halfLife": {
+    "value": "Half-life"
+  },
+  "halfLives": {
+    "value": "Half-lives"
+  },
+  "isotope": {
+    "value": "Isotope"
+  },
+  "time": {
+    "value": "Time (s)"
+  },
+  "addAtom": {
+    "value": "Add Atom"
+  },
+  "alphaParticleEnergy": {
+    "value": "Alpha Particle Energy"
+  },
+  "potentialEnergy": {
+    "value": "Potential Energy"
+  },
+  "preDecayWell": {
+    "value": "Pre-Decay Depth"
+  },
+  "distance": {
+    "value": "Distance"
+  },
+  "energy": {
+    "value": "Energy"
+  },
+  "energyDiagram": {
+    "value": "Energy Diagram"
+  },
+  "custom": {
+    "value": "Custom"
+  },
+  "decayTime": {
+    "value": "Decay Time:"
+  },
+  "proton": {
+    "value": "Proton"
+  },
+  "neutron": {
+    "value": "Neutron"
+  },
+  "particleCounts": {
+    "value": "Particle Counts"
+  },
+  "timeSeconds": {
+    "value": "{{time}} seconds"
+  },
+  "seconds": {
+    "value": "seconds"
+  },
+  "dataProbeTimePattern": {
+    "value": "{{time}} s"
+  },
+  "alphaParticle": {
+    "value": "Alpha<br>Particle"
+  },
+  "isotopeA": {
+    "value": "Isotope A"
+  },
+  "isotopeB": {
+    "value": "Isotope B"
+  },
+  "customIsotope": {
+    "value": "Custom Isotope"
+  },
+  "decayedIsotope": {
+    "value": "Decayed Isotope"
+  },
+  "protonsPattern": {
+    "value": "Protons: {{protons}}"
+  },
+  "neutronsPattern": {
+    "value": "Neutrons: {{neutrons}}"
+  },
+  "isotopeNameNumberPattern": {
+    "value": "{{name}}-{{massNumber}}"
+  },
+  "isotopeNumberSymbolPattern": {
+    "value": "<sup>{{massNumber}}</sup>{{symbol}}"
+  },
+  "isotopeInfoTitle": {
+    "value": "{{nameAndNumber}} ({{numberSymbol}})"
+  },
+  "labels": {
+    "value": "Labels"
+  },
+  "stopwatch": {
+    "value": "Stopwatch"
+  },
+  "dataProbe": {
+    "value": "Data Probe"
+  },
+  "percentRemaining": {
+    "value": "Isotope Remaining (%)"
+  },
+  "timeScale": {
+    "value": "Time Scale"
+  },
+  "timesMap": {
+    "ms": {
+      "value": "ms"
+    },
+    "s": {
+      "value": "s"
+    },
+    "min": {
+      "value": "min"
+    },
+    "hr": {
+      "value": "hr"
+    },
+    "day": {
+      "value": "day"
+    },
+    "yr": {
+      "value": "yr"
+    }
+  },
+  "keyboardHelpDialog": {
+    "halfLifeAndEnergyControls": {
+      "heading": {
+        "value": "Half-Life and Energy Controls"
+      },
+      "adjust": {
+        "value": "half-life, potential energy, or initial energy"
+      }
+    },
+    "halfLifeControl": {
+      "heading": {
+        "value": "Half-Life Control"
+      },
+      "adjust": {
+        "value": "half-life"
+      }
+    },
+    "dataProbe": {
+      "heading": {
+        "value": "Data Probe"
+      },
+      "probe": {
+        "value": "probe"
+      }
+    },
+    "numberOfAtoms": {
+      "value": "number of atoms"
+    },
+    "moveStopwatch": {
+      "heading": {
+        "value": "Move Stopwatch"
+      },
+      "move": {
+        "value": "Move"
+      }
+    }
+  },
+  "a11y": {
+    "qualitative": {
+      "positionAbove": {
+        "value": "above"
+      },
+      "positionBelow": {
+        "value": "below"
+      },
+      "positionEqualTo": {
+        "value": "equal to"
+      },
+      "equal": {
+        "value": "equal"
+      },
+      "distanceSmall": {
+        "value": "small"
+      },
+      "distanceMedium": {
+        "value": "medium"
+      },
+      "distanceLarge": {
+        "value": "large"
+      },
+      "distanceInfinite": {
+        "value": "infinite"
+      },
+      "progressSmaller": {
+        "value": "smaller"
+      },
+      "progressLarger": {
+        "value": "larger"
+      },
+      "progressShorter": {
+        "value": "shorter"
+      },
+      "progressLonger": {
+        "value": "longer"
+      },
+      "progressLower": {
+        "value": "lower"
+      },
+      "progressHigher": {
+        "value": "higher"
+      },
+      "progressUnchanged": {
+        "value": "unchanged"
+      },
+      "valueLow": {
+        "value": "Low"
+      },
+      "valueMedium": {
+        "value": "Medium"
+      },
+      "valueHigh": {
+        "value": "High"
+      }
+    },
+    "scientificNotation": {
+      "value": "{ $mantissa } times 10 to the { $exponent }"
+    },
+    "timeSeconds": {
+      "value": "{ $time } seconds"
+    },
+    "signSelector": {
+      "value": "{ $sign ->\n  [positive] { $value }\n  *[negative] negative { $value }\n}"
+    },
+    "alphaDecay": {
+      "screenSummary": {
+        "playArea": {
+          "value": "A radioactive atom with jiggling nucleons sits in the center. You can watch it decay, observe how the nucleus changes, and reset the atom to repeat your experiment. A timeline shows the moment of each decay relative to half-life."
+        },
+        "energyGraph": {
+          "value": "An energy diagram shows the potential energy barrier and alpha particle energy. With a custom isotope, you can experiment with the barrier height, alpha particle energy, and half-life."
+        },
+        "playAreaSelector": {
+          "value": "{ $quantum ->\n  [true] { a11y_alphaDecay_screenSummary_playArea } { a11y_alphaDecay_screenSummary_energyGraph }\n  *[false] { a11y_alphaDecay_screenSummary_playArea }\n}"
+        },
+        "controlArea": {
+          "value": "You can replay the last decay and control how fast the action happens. Reset sim to start over."
+        },
+        "currentDetails": {
+          "value": "{ $atom ->\n  [noAtom] Currently no atom in play area.\n  *[withAtom] Currently { $isotope } atom in play area.\n}"
+        },
+        "interactionHint": {
+          "addAtom": {
+            "value": "Add atom to begin observations."
+          },
+          "afterDecay": {
+            "value": "Reset atom to continue observations."
+          }
+        }
+      },
+      "radioactiveAtomHeading": {
+        "value": "Radioactive Atom"
+      },
+      "addAtomButton": {
+        "accessibleContextResponse": {
+          "value": "{ $isotope } added."
+        }
+      },
+      "atomInPlayArea": {
+        "readyToDecay": {
+          "value": "{ $isotope } present, ready to decay."
+        },
+        "nowPresent": {
+          "value": "{ $isotope } now present. Decay time, { $decayTime } seconds."
+        }
+      },
+      "atomDecay": {
+        "alphaParticleEmitted": {
+          "value": "Alpha particle emitted from nucleus. Decay time, { $decayTime } seconds."
+        }
+      },
+      "resetAtomButton": {
+        "accessibleName": {
+          "value": "Reset Atom"
+        },
+        "accessibleContextResponse": {
+          "value": "Nucleus reset."
+        }
+      },
+      "decayDataHeading": {
+        "value": "Decay Data"
+      },
+      "multipleAtomsScreen": {
+        "decayParticle": {
+          "value": "Alpha"
+        }
+      }
+    },
+    "energyDiagram": {
+      "accessibleName": {
+        "value": "Energy Diagram"
+      },
+      "accessibleHelpTextCollapsed": {
+        "value": "View alpha particle in nuclear potential well."
+      },
+      "staticDescription": {
+        "value": "An energy versus distance graph shows a nuclear potential well."
+      },
+      "beforeDecay": {
+        "leadingParagraph": {
+          "value": "Before decay:"
+        },
+        "alphaParticleInWell": {
+          "value": "Single alpha particle in well moves along its energy line, { $position } potential energy barrier height."
+        },
+        "escapeDistance": {
+          "value": "Alpha particle escape distance is { $distance }."
+        },
+        "escapeDistanceDescription": {
+          "value": "Escape distance is where alpha particle energy meets the barrier."
+        }
+      },
+      "afterDecay": {
+        "accessibleParagraph": {
+          "value": "After decay, well is deeper and empty."
+        }
+      }
+    },
+    "escapeDistanceContextResponse": {
+      "value": "Alpha particle escape distance { $distanceProgress }, half-life { $hLifeProgress }."
+    },
+    "potentialEnergySlider": {
+      "accessibleName": {
+        "value": "Potential Energy Barrier Height"
+      },
+      "accessibleHelpText": {
+        "value": "Adjust barrier height."
+      }
+    },
+    "alphaParticleEnergySlider": {
+      "accessibleName": {
+        "value": "Alpha Particle Energy"
+      },
+      "accessibleHelpText": {
+        "value": "Adjust energy of alpha particles in nucleus."
+      }
+    },
+    "decayTimeHistogram": {
+      "simpleAccessibleParagraph": {
+        "value": "Timeline shows when each { $isotope } atom decayed relative to the half-life, { $hLifeTime } seconds."
+      },
+      "accessibleParagraph": {
+        "value": "{ $scale } timeline shows when each { $isotope } atom decayed relative to the half-life, { $hLifeTime } seconds."
+      },
+      "scale": {
+        "value": "{ $scale ->\n  [linear] Linear\n  *[logarithmic] Logarithmic\n}"
+      }
+    },
+    "halfLifeSlider": {
+      "accessibleHelpText": {
+        "value": "Adjust time for Isotope A to undergo one half-life."
+      },
+      "accessibleContextResponse": {
+        "value": "Alpha particle energy { $initialEProgress }, alpha particle escape distance { $distanceProgress }."
+      }
+    },
+    "dataProbeSlider": {
+      "accessibleHelpText": {
+        "value": "Move probe horizontally to explore graph values."
+      }
+    },
+    "timeScaleCheckbox": {
+      "accessibleHelpText": {
+        "value": "Show or hide time scale ranging from milliseconds to billions of years."
+      },
+      "accessibleContextResponseChecked": {
+        "value": "Time scale shown."
+      },
+      "accessibleContextResponseUnchecked": {
+        "value": "Time scale hidden."
+      }
+    },
+    "eraserButton": {
+      "accessibleName": {
+        "value": "Erase Data"
+      },
+      "accessibleContextResponse": {
+        "value": "Data points removed."
+      }
+    },
+    "isotopePanel": {
+      "accessibleHelpText": {
+        "value": "Choose an isotope to explore its decay."
+      }
+    },
+    "particleCounts": {
+      "accessibleName": {
+        "value": "Particle Counts"
+      },
+      "accessibleHelpTextCollapsed": {
+        "value": "View numbers of protons and neutrons in current isotope."
+      },
+      "accessibleParagraph": {
+        "value": "{ $isotope } contains { $protons } protons and { $neutrons } neutrons."
+      },
+      "noData": {
+        "value": "No data to display."
+      },
+      "pMinusTwo": {
+        "value": "p minus 2"
+      },
+      "nMinusTwo": {
+        "value": "n minus 2"
+      }
+    },
+    "nuclearEquation": {
+      "accessibleHelpTextCollapsed": {
+        "value": "View nuclear equation for decay."
+      },
+      "noEquation": {
+        "value": "No equation yet."
+      },
+      "beforeDecay": {
+        "value": "{ $parentIsotope } decays to unknown products."
+      },
+      "afterDecay": {
+        "value": "{ $parentIsotope } decays to { $daughterIsotope } and an alpha particle."
+      }
+    },
+    "timeControls": {
+      "accessibleHeading": {
+        "value": "Time Controls"
+      },
+      "pauseContextResponse": {
+        "value": "Sim paused. Step forward for detailed exploration."
+      }
+    },
+    "replayDecay": {
+      "accessibleName": {
+        "value": "Replay Decay"
+      },
+      "accessibleHelpText": {
+        "value": "Restart time just before last decay."
+      }
+    },
+    "speedControls": {
+      "accessibleHelpText": {
+        "value": "For closer observations play sim on slower speed."
+      }
+    },
+    "multipleAtoms": {
+      "screenSummary": {
+        "playArea": {
+          "value": "You can add atoms to a radioactive sample and watch them decay. As time passes, you can track how much remains and reset the sample to repeat your experiment. A timeline shows the moment of each decay relative to the half-life. With a custom isotope, you can also experiment with the half-life time."
+        },
+        "controlArea": {
+          "value": "Checkboxes let you show or hide isotope labels and stopwatch. You can control how fast the action happens including buttons to pause and step forward. Reset sim to start over."
+        },
+        "currentDetails": {
+          "value": "{ $atom ->\n  [noAtoms] Currently, there are no atoms in sample.\n  *[withAtoms] Currently { $percentage } percent of radioactive sample remains.\n}"
+        },
+        "interactionHint": {
+          "addAtoms": {
+            "value": "Add atoms to begin observations."
+          },
+          "afterDecay": {
+            "value": "Reset sample to continue observations."
+          }
+        }
+      },
+      "radioactiveSampleHeading": {
+        "value": "Radioactive Sample"
+      },
+      "radioactiveSample": {
+        "noAtoms": {
+          "value": "No atoms in sample. Look for { $isotope } atoms control to get started."
+        },
+        "readyToDecay": {
+          "value": "Original sample contains { $addedAtoms } { $isotope } atoms, ready to decay."
+        },
+        "decayOccurring": {
+          "paragraph": {
+            "value": "Original sample contains { $addedAtoms } { $isotope } atoms. Alpha particles are emitted from decaying atoms and move away."
+          },
+          "accessibleList": {
+            "leadingParagraph": {
+              "value": "Currently,"
+            },
+            "sampleAge": {
+              "value": "{ $isotope } sample is { $time } seconds old and { $percentageUndecayed } percent remains."
+            },
+            "undecayedCountItem": {
+              "value": "{ $undecayedCount } { $parentIsotope } atoms."
+            },
+            "decayedCountItem": {
+              "value": "{ $decayedCount } { $daughterIsotope } atoms."
+            }
+          }
+        }
+      },
+      "numberOfAtomsControl": {
+        "accessibleName": {
+          "value": "{ $isotope } Atoms"
+        }
+      },
+      "setSampleControl": {
+        "accessibleName": {
+          "value": "Set Sample"
+        },
+        "accessibleHelpText": {
+          "value": "Choose number of atoms for radioactive sample. Then look for set sample button."
+        },
+        "contextResponse": {
+          "value": "Now { $value } { $isotope } atoms in sample."
+        }
+      },
+      "resetSampleButton": {
+        "accessibleName": {
+          "value": "Reset Sample"
+        },
+        "contextResponse": {
+          "value": "All nuclei reset."
+        }
+      },
+      "decayDataHeading": {
+        "value": "Decay Data"
+      },
+      "decayTimeHistogramAtHalfLife": {
+        "value": "At half-life, { $halfLifePercentageUndecayed } percent of sample remains."
+      },
+      "labelsCheckbox": {
+        "accessibleName": {
+          "value": "Labels"
+        },
+        "accessibleHelpText": {
+          "value": "Show or hide labels for atoms."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "Isotope labels displayed above atoms."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "Isotope labels hidden."
+        }
+      },
+      "stopwatchCheckbox": {
+        "accessibleName": {
+          "value": "Stopwatch"
+        },
+        "accessibleHelpText": {
+          "value": "Show or hide stopwatch."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "Stopwatch added to Play Area."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "Stopwatch hidden."
+        }
+      },
+      "allDecayedContextResponse": {
+        "value": "All decayed. Reset sample to repeat experiment."
+      }
+    },
+    "decayRate": {
+      "screenSummary": {
+        "playArea": {
+          "value": "There is a radioactive sample where you can add atoms and watch them decay. As time passes, you can track how much remains and reset the sample to repeat your experiment. A decay graph plots the percentage of sample remaining as a function of time."
+        },
+        "controlArea": {
+          "value": "Checkboxes let you show or hide isotope curves, half-life markers, and a data probe on the decay graph. You can also control how fast the action happens including buttons to pause and step forward. Reset sim to start over."
+        },
+        "currentDetails": {
+          "value": "{ $atom ->\n  [noAtoms] Currently, there are no atoms in sample.\n  *[withAtoms] Currently { $percentage } percent radioactive sample remaining.\n}"
+        },
+        "interactionHint": {
+          "addAtoms": {
+            "value": "Add atoms to begin observations."
+          },
+          "afterDecay": {
+            "value": "Reset sample to continue observations."
+          }
+        }
+      },
+      "radioactiveSample": {
+        "decayOccurring": {
+          "accessibleList": {
+            "leadingParagraph": {
+              "value": "Currently,"
+            },
+            "sampleAge": {
+              "value": "{ $isotope } sample is { $time } seconds old and { $percentageUndecayed } percent remains."
+            },
+            "undecayedCountItem": {
+              "value": "{ $undecayedCount } { $parentIsotope } atoms."
+            },
+            "decayedCountItem": {
+              "value": "{ $decayedCount } { $daughterIsotope } atoms."
+            }
+          }
+        }
+      },
+      "decayGraphHeading": {
+        "value": "Decay Graph"
+      },
+      "decayGraphPanel": {
+        "accessibleParagraph": {
+          "value": "Decay graph plots percent of isotope remaining as a function of time. Currently, { $checkedComponents } visible on graph."
+        },
+        "undecayedCurveItem": {
+          "value": "{ $isotope } curve"
+        },
+        "decayedCurveItem": {
+          "value": "{ $isotope } curve"
+        },
+        "halfLifeMarkersItem": {
+          "value": "half-life markers"
+        },
+        "checkedComponentsListNone": {
+          "value": "nothing"
+        },
+        "checkedComponentsListOne": {
+          "value": "{ $item1 }"
+        },
+        "checkedComponentsListTwo": {
+          "value": "{ $item1 } and { $item2 }"
+        },
+        "checkedComponentsListThree": {
+          "value": "{ $item1 }, { $item2 }, and { $item3 }"
+        }
+      },
+      "atHalfLifeContextResponse": {
+        "value": "{ $nth ->\n[1] At first half-life, about 50 percent remains.\n[2] At second half-life, about 25 percent remains.\n[3] At third half-life, about 12.5 percent remains.\n[4] At fourth half-life, about 6.3 percent remains.\n[5] At fifth half-life, about 3.1 percent remains.\n*[other] At sixth half-life, about 1.6 percent remains.\n}"
+      },
+      "atHalfLifeContextResponseShort": {
+        "value": "{ $nth ->\n[1] At first half-life.\n[2] At second half-life.\n[3] At third half-life.\n[4] At fourth half-life.\n[5] At fifth half-life.\n*[other] At sixth half-life.\n}"
+      },
+      "undecayedCheckbox": {
+        "accessibleName": {
+          "value": "{ $isotope } Curve"
+        },
+        "accessibleHelpText": {
+          "value": "Show or hide decay curve."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "{ $isotope } curve displayed in graph."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "{ $isotope } curve removed from graph."
+        }
+      },
+      "decayedCheckbox": {
+        "accessibleName": {
+          "value": "{ $isotope } Curve"
+        },
+        "accessibleHelpText": {
+          "value": "Show or hide formation curve."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "{ $isotope } curve displayed in graph."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "{ $isotope } curve removed from graph."
+        }
+      },
+      "halfLivesCheckbox": {
+        "accessibleName": {
+          "value": "Half-Lives"
+        },
+        "accessibleHelpText": {
+          "value": "Explore decay graph with or without half-life markers."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "Half-life markers added to graph."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "Half-life markers removed from graph."
+        }
+      },
+      "dataProbeCheckbox": {
+        "accessibleName": {
+          "value": "Data Probe"
+        },
+        "accessibleHelpText": {
+          "value": "Explore decay graph with or without values."
+        },
+        "accessibleContextResponseChecked": {
+          "value": "Data probe available in graph."
+        },
+        "accessibleContextResponseUnchecked": {
+          "value": "Data probe removed from graph."
+        }
+      },
+      "sortButton": {
+        "accessibleName": {
+          "value": "Sort"
+        },
+        "accessibleHelpText": {
+          "value": "Group atoms by isotope."
+        },
+        "accessibleContextResponse": {
+          "value": "Atoms sorted."
+        }
+      },
+      "resetSampleButton": {
+        "accessibleName": {
+          "value": "Reset Sample"
+        }
+      }
+    },
+    "particlesLegendPanel": {
+      "accessibleList": {
+        "leadingParagraph": {
+          "value": "Particle legend shows:"
+        },
+        "proton": {
+          "value": "Proton: red sphere"
+        },
+        "neutron": {
+          "value": "Neutron: gray sphere"
+        },
+        "alphaParticle": {
+          "value": "Alpha Particle: cluster of 2 protons and 2 neutrons"
+        }
+      }
+    }
+  }
+}

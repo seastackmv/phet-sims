@@ -1,0 +1,20 @@
+// Copyright 2016-2026, University of Colorado Boulder
+
+/**
+ * Query parameters supported by this simulation.
+ *
+ * @author Jesse Greenberg
+ */
+
+import { QueryStringMachine } from '../../../query-string-machine/js/QueryStringMachineModule.js';
+
+const RSQueryParameters = QueryStringMachine.getAll( {
+
+  // show shapes around each atom to show the transform of the atomic bounds as a particle enters the bounding box
+  showDebugShapes: { type: 'flag' },
+
+  // show a count of the number of times a particle is removed from the atom space in error
+  showErrorCount: { type: 'flag' }
+} );
+
+export default RSQueryParameters;
