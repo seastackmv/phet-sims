@@ -35,7 +35,7 @@ export default class PlayStopButton extends PlayControlButton {
 
     // icon is sized relative to radius
     const stopWidth = options.radius * 0.75;
-    const stopPath = new Path( new StopIconShape( stopWidth ), { fill: 'black' } );
+    const stopPath = new Path( new StopIconShape( stopWidth ), { fill: PlayControlButton.getIconFill( providedOptions ) } );
 
     super( isPlayingProperty, stopPath, options );
 

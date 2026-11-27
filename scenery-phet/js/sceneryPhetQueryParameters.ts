@@ -18,9 +18,11 @@ const sceneryPhetQueryParameters = QueryStringMachine.getAll( {
   },
 
   // Should be a CSS font-family compatible string, see https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
+  // Modern theme: a system UI font stack (was 'Arial'). No web font is loaded; the first installed family is used and
+  // PhetFont appends sans-serif as the final fallback.
   fontFamily: {
     type: 'string',
-    defaultValue: 'Arial'
+    defaultValue: 'Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto'
   }
 } );
 

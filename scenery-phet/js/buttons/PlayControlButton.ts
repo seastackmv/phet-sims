@@ -16,6 +16,7 @@ import Circle from '../../../scenery/js/nodes/Circle.js';
 import Node from '../../../scenery/js/nodes/Node.js';
 import Path from '../../../scenery/js/nodes/Path.js';
 import BooleanRoundToggleButton, { BooleanRoundToggleButtonOptions } from '../../../sun/js/buttons/BooleanRoundToggleButton.js';
+import ModernTheme from '../../../sun/js/ModernTheme.js';
 import sharedSoundPlayers from '../../../tambo/js/sharedSoundPlayers.js';
 import TSoundPlayer from '../../../tambo/js/TSoundPlayer.js';
 import PlayIconShape from '../PlayIconShape.js';
@@ -66,7 +67,10 @@ export default class PlayControlButton extends BooleanRoundToggleButton {
       // It's dimensions are calculated dynamically based on radius below to make sure the play and pause buttons are
       // in sync.
       xMargin: 0,
-      yMargin: 0
+      yMargin: 0,
+
+      // Modern theme: play controls are the primary action, so they use the accent color (with a white icon)
+      baseColor: ModernTheme.ACCENT
 
     }, providedOptions );
 
@@ -77,7 +81,7 @@ export default class PlayControlButton extends BooleanRoundToggleButton {
     const playHeight = options.radius;
 
     const playPath = new Path( new PlayIconShape( playWidth, playHeight ), {
-      fill: 'black',
+      fill: PlayControlButton.getIconFill( providedOptions ),
       centerX: options.radius * 0.05, // move to right slightly since we don't want it exactly centered
       centerY: 0
     } );
@@ -140,6 +144,14 @@ export default class PlayControlButton extends BooleanRoundToggleButton {
     repoName: sceneryPhet.name,
     global: true
   } );
+
+  /**
+   * Icon color for play/pause/stop icons: white on the default accent button, black if a simulation chose its own
+   * base color (modern theme).
+   */
+  public static getIconFill( providedOptions?: { baseColor?: unknown } ): string {
+    return providedOptions && providedOptions.baseColor !== undefined ? 'black' : 'white';
+  }
 }
 
 sceneryPhet.register( 'PlayControlButton', PlayControlButton );

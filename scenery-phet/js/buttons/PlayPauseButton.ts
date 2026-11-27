@@ -41,7 +41,7 @@ export default class PlayPauseButton extends PlayControlButton {
     // icon sized relative to the radius
     const pauseHeight = options.radius;
     const pauseWidth = options.radius * 0.6;
-    const pausePath = new Path( new PauseIconShape( pauseWidth, pauseHeight ), { fill: 'black' } );
+    const pausePath = new Path( new PauseIconShape( pauseWidth, pauseHeight ), { fill: PlayControlButton.getIconFill( providedOptions ) } );
 
     super( isPlayingProperty, pausePath, options );
 
