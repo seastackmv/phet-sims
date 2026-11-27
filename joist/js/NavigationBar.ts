@@ -51,6 +51,7 @@ import PhetButton from './PhetButton.js';
 import { type AnyScreen } from './Screen.js';
 import type Sim from './Sim.js';
 import Line from '../../scenery/js/nodes/Line.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 
 // constants
 // for layout of the NavigationBar, used in the following way:
@@ -73,6 +74,7 @@ const MINIMUM_SCREEN_BUTTON_WIDTH = 60; // Make sure each button is at least a m
 class NavigationBar extends Node {
   private readonly navigationBarFillProperty: ReadOnlyProperty<Color>;
   private readonly background: Rectangle;
+  private readonly separator: Line;
   private readonly barContents: Node;
   private readonly a11yButtonsHBox: A11yButtonsHBox;
   private readonly homeButton: HomeButton | null = null; // mutated if multiscreen sim
@@ -101,6 +103,15 @@ class NavigationBar extends Node {
       fill: this.navigationBarFillProperty
     } );
     this.addChild( this.background );
+
+    // Modern theme: a thin hairline separating the (light) navigation bar from the simulation above it
+    this.separator = new Line( 0, 0, NAVIGATION_BAR_SIZE.width, 0, {
+      stroke: ModernTheme.PANEL_BORDER,
+      lineWidth: 1,
+      pickable: false,
+      visibleProperty: new DerivedProperty( [ this.navigationBarFillProperty ], fill => !fill.equals( Color.BLACK ) )
+    } );
+    this.addChild( this.separator );
 
     // Everything else besides the background in the navigation bar (used for scaling)
     this.barContents = new Node();
@@ -367,6 +378,7 @@ class NavigationBar extends Node {
     // resize the background
     this.background.rectWidth = width;
     this.background.rectHeight = height;
+    this.separator.x2 = width;
 
     // scale the entire bar contents
     this.barContents.setScaleMagnitude( scale );

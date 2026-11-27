@@ -19,6 +19,7 @@ import type IntentionalAny from '../../phet-core/js/types/IntentionalAny.js';
 import type PickRequired from '../../phet-core/js/types/PickRequired.js';
 import PhetColorScheme from '../../scenery-phet/js/PhetColorScheme.js';
 import PhetFont from '../../scenery-phet/js/PhetFont.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 import ParallelDOM from '../../scenery/js/accessibility/pdom/ParallelDOM.js';
 import PDOMPeer from '../../scenery/js/accessibility/pdom/PDOMPeer.js';
 import Voicing, { type VoicingOptions } from '../../scenery/js/accessibility/voicing/Voicing.js';
@@ -146,7 +147,8 @@ class HomeScreenButton extends Voicing( VBox ) {
       const opacity = ( isSelectedProperty.value || isHighlightedProperty.value ) ? 1 : 0.5;
       largeIcon.opacity = opacity;
       smallIcon.opacity = opacity;
-      text.fill = ( isSelectedProperty.value || isHighlightedProperty.value ) ? 'white' : 'gray';
+      // modern theme: dark labels on the light home screen (were white and gray)
+      text.fill = ( isSelectedProperty.value || isHighlightedProperty.value ) ? ModernTheme.TEXT : ModernTheme.TEXT_MUTED;
     };
 
     // update pieces that change when the button is selected or unselected

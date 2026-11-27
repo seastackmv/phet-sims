@@ -17,6 +17,7 @@ import Shape from '../../kite/js/Shape.js';
 import optionize from '../../phet-core/js/optionize.js';
 import type PickRequired from '../../phet-core/js/types/PickRequired.js';
 import PhetColorScheme from '../../scenery-phet/js/PhetColorScheme.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 import PhetFont from '../../scenery-phet/js/PhetFont.js';
 import Voicing, { type VoicingOptions } from '../../scenery/js/accessibility/voicing/Voicing.js';
 import VBox from '../../scenery/js/layout/nodes/VBox.js';
@@ -173,11 +174,21 @@ class NavigationBarScreenButton extends Voicing( Node ) {
         const useDarkenHighlights = !navigationBarFill.equals( Color.BLACK );
 
         // Color match yellow with the PhET Logo
-        const selectedTextColor = useDarkenHighlights ? 'black' : PhetColorScheme.BUTTON_YELLOW;
-        const unselectedTextColor = useDarkenHighlights ? 'gray' : 'white';
+        const selectedTextColor = useDarkenHighlights ? ModernTheme.TEXT : PhetColorScheme.BUTTON_YELLOW;
+        const unselectedTextColor = useDarkenHighlights ? ModernTheme.TEXT_MUTED : 'white';
 
         text.fill = selected ? selectedTextColor : unselectedTextColor;
-        iconAndText.opacity = selected ? 1.0 : ( looksPressed ? 0.65 : 0.5 );
+
+        // Modern theme: on the light navigation bar, keep the labels fully opaque so that they stay readable
+        // (contrast >= 4.5:1) and dim only the icons of unselected screens.
+        if ( useDarkenHighlights ) {
+          iconAndText.opacity = 1;
+          iconAndFrame.opacity = selected ? 1.0 : ( looksPressed ? 0.75 : 0.55 );
+        }
+        else {
+          iconAndFrame.opacity = 1;
+          iconAndText.opacity = selected ? 1.0 : ( looksPressed ? 0.65 : 0.5 );
+        }
 
         brightenHighlight.visible = !useDarkenHighlights && enabled && ( overOrFocused || looksPressed );
         darkenHighlight.visible = useDarkenHighlights && enabled && ( overOrFocused || looksPressed );

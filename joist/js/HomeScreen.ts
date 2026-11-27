@@ -13,6 +13,7 @@ import optionize from '../../phet-core/js/optionize.js';
 import type IntentionalAny from '../../phet-core/js/types/IntentionalAny.js';
 import type Node from '../../scenery/js/nodes/Node.js';
 import Color from '../../scenery/js/util/Color.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 import HomeScreenKeyboardHelpContent from './HomeScreenKeyboardHelpContent.js';
 import HomeScreenModel from './HomeScreenModel.js';
 import HomeScreenView from './HomeScreenView.js';
@@ -22,7 +23,7 @@ import Screen, { type ScreenOptions } from './Screen.js';
 
 // constants
 const homeStringProperty = JoistFluent.a11y.homeStringProperty;
-const BACKGROUND_COLOR = Color.BLACK;
+const BACKGROUND_COLOR = ModernTheme.SLATE_1; // modern theme: light home screen (was black)
 
 type SelfOptions = {
   warningNode: Node | null;

@@ -14,6 +14,7 @@ import optionize from '../../phet-core/js/optionize.js';
 import type PickRequired from '../../phet-core/js/types/PickRequired.js';
 import StringUtils from '../../phetcommon/js/util/StringUtils.js';
 import PhetFont from '../../scenery-phet/js/PhetFont.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 import AlignBox from '../../scenery/js/layout/nodes/AlignBox.js';
 import HBox from '../../scenery/js/layout/nodes/HBox.js';
 import Node from '../../scenery/js/nodes/Node.js';
@@ -80,7 +81,7 @@ class HomeScreenView extends ScreenView {
         size: 52,
         family: HomeScreenView.TITLE_FONT_FAMILY
       } ),
-      fill: 'white',
+      fill: ModernTheme.TEXT, // modern theme: dark title on the light home screen (was white)
       y: 130,
       maxWidth: this.layoutBounds.width - 10
     } );

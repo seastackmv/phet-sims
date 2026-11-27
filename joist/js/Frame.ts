@@ -11,6 +11,7 @@ import optionize from '../../phet-core/js/optionize.js';
 import Node, { type NodeOptions } from '../../scenery/js/nodes/Node.js';
 import Rectangle from '../../scenery/js/nodes/Rectangle.js';
 import LinearGradient from '../../scenery/js/util/LinearGradient.js';
+import ModernTheme from '../../sun/js/ModernTheme.js';
 import joist from './joist.js';
 
 type SelfOptions = {
@@ -39,12 +40,10 @@ class Frame extends Node {
     const frameWidth = content.width + 2 * options.xMargin1;
     const frameHeight = content.height + 2 * options.yMargin1;
 
+    // Modern theme: a solid accent-colored frame on the light home screen (was a yellow gradient)
     this.gradient = new LinearGradient( 0, 0, frameWidth, 0 )
-      .addColorStop( 0, '#fbff41' )
-      .addColorStop( 118 / 800.0, '#fef98b' )
-      .addColorStop( 372 / 800.0, '#feff40' )
-      .addColorStop( 616 / 800, '#fffccd' )
-      .addColorStop( 1, '#fbff41' );
+      .addColorStop( 0, ModernTheme.ACCENT )
+      .addColorStop( 1, ModernTheme.ACCENT );
 
     const rectangle = new Rectangle( 0, 0, frameWidth, frameHeight, options.cornerRadius, options.cornerRadius, {
       stroke: this.gradient,
