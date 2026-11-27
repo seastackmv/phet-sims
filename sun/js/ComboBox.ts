@@ -52,6 +52,7 @@ import { type SpeakableResolvedResponse } from '../../utterance-queue/js/Respons
 import { TAlertable } from '../../utterance-queue/js/Utterance.js';
 import ComboBoxButton from './ComboBoxButton.js';
 import ComboBoxListBox from './ComboBoxListBox.js';
+import ModernTheme from './ModernTheme.js';
 import { type ComboBoxListItemNodeOptions } from './ComboBoxListItemNode.js';
 import type GroupItemOptions from './GroupItemOptions.js';
 import { getGroupItemNodes } from './GroupItemOptions.js';
@@ -291,6 +292,14 @@ export default class ComboBox<T> extends WidthSizable( Node ) {
       `invalid listPosition: ${options.listPosition}` );
     assert && assert( _.includes( ALIGN_VALUES, options.align ),
       `invalid align: ${options.align}` );
+
+    // Modern theme: slate outlines, rounder corners, subtle highlight (simulation-specific colors are kept)
+    options.buttonStroke = ModernTheme.isNeutralOutline( options.buttonStroke ) ? ModernTheme.BORDER : options.buttonStroke;
+    options.listStroke = ModernTheme.panelStroke( options.listStroke );
+    options.cornerRadius = Math.max( options.cornerRadius, ModernTheme.BUTTON_CORNER_RADIUS );
+    if ( ModernTheme.isNearWhite( options.highlightFill ) ) {
+      options.highlightFill = ModernTheme.SLATE_3;
+    }
 
     super();
 

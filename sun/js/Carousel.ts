@@ -59,6 +59,7 @@ import Easing from '../../twixt/js/Easing.js';
 import type ButtonNode from './buttons/ButtonNode.js';
 import CarouselButton, { type CarouselButtonOptions } from './buttons/CarouselButton.js';
 import ColorConstants from './ColorConstants.js';
+import ModernTheme from './ModernTheme.js';
 import type GroupItemOptions from './GroupItemOptions.js';
 import { getGroupItemNodes } from './GroupItemOptions.js';
 import type PageControl from './PageControl.js';
@@ -378,6 +379,10 @@ export default class Carousel extends Node {
 
     // Window with clipping area, so that the scrollingNodeContainer can be scrolled
     const windowNode = new Node( { children: [ scrollingNodeContainer ] } );
+
+    // Modern theme: light slate outline and rounder corners (simulation-specific colors are kept)
+    options.stroke = ModernTheme.panelStroke( options.stroke );
+    options.cornerRadius = Math.max( options.cornerRadius, ModernTheme.BUTTON_CORNER_RADIUS );
 
     // Background - displays the carousel's fill color
     const backgroundNode = new Rectangle( {

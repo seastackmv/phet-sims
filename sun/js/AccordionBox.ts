@@ -34,6 +34,7 @@ import sharedSoundPlayers from '../../tambo/js/sharedSoundPlayers.js';
 import type TSoundPlayer from '../../tambo/js/TSoundPlayer.js';
 import EventType from '../../tandem/js/EventType.js';
 import Tandem from '../../tandem/js/Tandem.js';
+import ModernTheme from './ModernTheme.js';
 import IOType from '../../tandem/js/types/IOType.js';
 import { type ResolvedResponse } from '../../utterance-queue/js/ResponsePacket.js';
 import Utterance, { type TAlertable } from '../../utterance-queue/js/Utterance.js';
@@ -258,6 +259,18 @@ export default class AccordionBox extends Sizable( Node ) {
     }, providedOptions );
 
     assert && assert( PDOMUtils.isValidHeadingLevel( options.headingLevel ), `headingLevel must be between 1 and 6: ${options.headingLevel}` );
+
+    // Modern theme: light slate outline and fill, rounder corners (simulation-specific colors are kept)
+    options.stroke = ModernTheme.panelStroke( options.stroke );
+    options.fill = ModernTheme.panelFill( options.fill );
+    options.cornerRadius = ModernTheme.panelCornerRadius( options.cornerRadius, options.contentXMargin, options.contentYMargin );
+    options.titleBarOptions = { ...options.titleBarOptions };
+    if ( options.titleBarOptions.fill ) {
+      options.titleBarOptions.fill = ModernTheme.panelFill( options.titleBarOptions.fill );
+    }
+    if ( options.titleBarOptions.stroke ) {
+      options.titleBarOptions.stroke = ModernTheme.panelStroke( options.titleBarOptions.stroke );
+    }
 
     // expandCollapseButtonOptions defaults
     options.expandCollapseButtonOptions = combineOptions<ExpandCollapseButtonOptions>( {

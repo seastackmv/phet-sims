@@ -17,6 +17,7 @@ import Node, { type NodeOptions } from '../../scenery/js/nodes/Node.js';
 import Rectangle from '../../scenery/js/nodes/Rectangle.js';
 import assertNoAdditionalChildren from '../../scenery/js/util/assertNoAdditionalChildren.js';
 import type TPaint from '../../scenery/js/util/TPaint.js';
+import ModernTheme from './ModernTheme.js';
 
 // valid values for options.align
 const ALIGN_VALUES = [ 'left', 'center', 'right' ] as const;
@@ -83,6 +84,7 @@ export default class Panel extends Sizable( Node ) {
   public readonly _content: Node;
   public readonly _backgroundContainer: Node;
   public readonly _background: Rectangle;
+  public readonly _shadow: Rectangle | null; // soft shadow behind themed panels (modern theme), null if none
 
   public static readonly DEFAULT_PANEL_OPTIONS = DEFAULT_OPTIONS;
 
@@ -92,10 +94,25 @@ export default class Panel extends Sizable( Node ) {
 
     assert && assert( _.includes( ALIGN_VALUES, options.align ), `invalid align: ${options.align}` );
 
+    // Modern theme: black/gray outlines become a light slate hairline, light-gray fills become a very light slate,
+    // and corners get rounder. Simulation-specific colors are kept, see ModernTheme.
+    const themedOutline = ModernTheme.isNeutralOutline( options.stroke );
+    options.stroke = ModernTheme.panelStroke( options.stroke );
+    options.fill = ModernTheme.panelFill( options.fill );
+    options.cornerRadius = ModernTheme.panelCornerRadius( options.cornerRadius, options.xMargin, options.yMargin );
+
     super();
 
     this._content = content;
     this._backgroundContainer = new Node();
+
+    // A very soft shadow under opaque panels whose outline was themed, for a subtle sense of depth.
+    const fillColor = ModernTheme.resolveColor( options.fill );
+    this._shadow = themedOutline && fillColor && fillColor.a === 1 ? new Rectangle( 0, 0, 1, 1, {
+      fill: ModernTheme.SHADOW_COLOR,
+      cornerRadius: options.cornerRadius,
+      pickable: false
+    } ) : null;
 
     // correct size will be set by layout
     this._background = new Rectangle( 0, 0, 1, 1, {
@@ -215,7 +232,7 @@ class PanelConstraint extends LayoutConstraint {
     const hasValidContent = panel.isChildIncludedInLayout( content );
 
     // Bail out (and make the background invisible) if our bounds are invalid
-    panel._backgroundContainer.children = hasValidContent ? [ background ] : [];
+    panel._backgroundContainer.children = hasValidContent ? ( panel._shadow ? [ panel._shadow, background ] : [ background ] ) : [];
     if ( !hasValidContent ) {
       panel.localMinimumWidth = null;
       panel.localMinimumHeight = null;
@@ -249,6 +266,7 @@ class PanelConstraint extends LayoutConstraint {
     contentProxy.preferredHeight = preferredHeight - lineWidth - 2 * this.yMargin;
 
     background.setRect( 0, 0, preferredWidth - lineWidth, preferredHeight - lineWidth );
+    panel._shadow && panel._shadow.setRect( -0.5, 1, preferredWidth - lineWidth + 1, preferredHeight - lineWidth + 1 );
 
     // Align the content within the background. If the content width >= minWidth, then all alignments are equivalent.
     if ( this.align === 'center' ) {
