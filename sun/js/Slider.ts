@@ -50,6 +50,7 @@ import SliderDefaultSoundGenerator from './SliderDefaultSoundGenerator.js';
 import SliderThumb from './SliderThumb.js';
 import SliderTick, { type SliderTickOptions } from './SliderTick.js';
 import type SliderTrack from './SliderTrack.js';
+import ModernTheme from './ModernTheme.js';
 import SunConstants from './SunConstants.js';
 import { linear } from '../../dot/js/util/linear.js';
 import { getFallbackAccessibleUnitsStringProperty } from '../../scenery-phet/js/PhetUnit.js';
@@ -57,7 +58,7 @@ import { NumberFormatOptions } from '../../axon/js/AccessibleStrings.js';
 
 // constants
 const DEFAULT_HORIZONTAL_TRACK_SIZE = new Dimension2( 100, 5 );
-const DEFAULT_HORIZONTAL_THUMB_SIZE = new Dimension2( 17, 34 );
+const DEFAULT_HORIZONTAL_THUMB_SIZE = new Dimension2( 20, 20 ); // modern theme: round thumb (was 17x34)
 
 type SelfOptions = {
   orientation?: Orientation;
@@ -295,6 +296,32 @@ export default class Slider extends Sizable( AccessibleSlider( Node, 0 ) ) {
     }
     options.trackSize = options.trackSize || DEFAULT_HORIZONTAL_TRACK_SIZE;
     options.thumbSize = options.thumbSize || DEFAULT_HORIZONTAL_THUMB_SIZE;
+
+    // Modern theme: slim, light slate track with round ends and an accent-colored thumb. Only the library default
+    // colors are replaced; colors chosen by a simulation are kept.
+    if ( !options.trackNode ) {
+      if ( ModernTheme.isNearWhite( options.trackFillEnabled ) ) {
+        options.trackFillEnabled = ModernTheme.SLATE_4;
+      }
+      if ( ModernTheme.isNeutralOutline( options.trackStroke ) ) {
+        options.trackStroke = ModernTheme.SLATE_8;
+      }
+      if ( options.trackCornerRadius === 0 ) {
+        options.trackCornerRadius = options.trackSize.height / 2;
+      }
+    }
+    if ( !options.thumbNode && options.thumbFill === 'rgb(50,145,184)' ) {
+      options.thumbFill = ModernTheme.ACCENT;
+      if ( options.thumbFillHighlighted === 'rgb(71,207,255)' ) {
+        options.thumbFillHighlighted = ModernTheme.ACCENT_HOVER;
+      }
+      if ( ModernTheme.isNearBlack( options.thumbStroke ) ) {
+        options.thumbStroke = ModernTheme.ACCENT_EDGE;
+      }
+      if ( options.thumbSize.width === options.thumbSize.height ) {
+        options.thumbCenterLineStroke = null;
+      }
+    }
 
     const thumbTandem = options.tandem.createTandem( Slider.THUMB_NODE_TANDEM_NAME );
     if ( Tandem.VALIDATION && options.thumbNode ) {

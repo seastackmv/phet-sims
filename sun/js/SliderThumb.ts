@@ -47,9 +47,9 @@ export default class SliderThumb extends Rectangle {
       tandemNameSuffix: 'ThumbNode'
     }, providedOptions );
 
-    // Set a default corner radius
+    // Set a default corner radius (modern theme: fully rounded ends, was 0.25 * width)
     if ( options.cornerRadius === undefined ) {
-      options.cornerRadius = 0.25 * options.size.width;
+      options.cornerRadius = 0.5 * Math.min( options.size.width, options.size.height );
     }
 
     options.cachedPaints = [ options.fill, options.fillHighlighted ];
