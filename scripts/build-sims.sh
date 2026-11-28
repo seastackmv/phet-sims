@@ -35,6 +35,29 @@ if [ ${#SIMS[@]} -eq 0 ]; then
     rutherford-scattering
     build-an-atom
     alpha-decay
+    balancing-act
+    bending-light
+    blackbody-spectrum
+    density
+    energy-forms-and-changes
+    energy-skate-park-basics
+    faradays-law
+    forces-and-motion-basics
+    gases-intro
+    generator
+    geometric-optics
+    gravity-and-orbits
+    hookes-law
+    keplers-laws
+    magnet-and-compass
+    magnets-and-electromagnets
+    masses-and-springs
+    sound-waves
+    states-of-matter-basics
+    under-pressure
+    vector-addition
+    wave-interference
+    wave-on-a-string
   )
 fi
 
