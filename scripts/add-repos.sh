@@ -25,7 +25,7 @@ for repo in "$@"; do
   git clone -q --filter=blob:none --no-checkout "https://github.com/phetsims/$repo.git" "$TMP/$repo"
   sha=""
   for c in $(git -C "$TMP/$repo" rev-list --max-count=20 origin/main); do
-    n=$(git -C "$TMP/$repo" ls-tree --name-only "$c" | grep -v -E '^(README.md|doc|LICENSE|\.github|\.gitignore)$' | wc -l)
+    n=$(git -C "$TMP/$repo" ls-tree --name-only "$c" | { grep -v -E '^(README.md|doc|LICENSE|\.github|\.gitignore)$' || true; } | wc -l)
     if [ "$n" -gt 0 ]; then sha=$c; break; fi
   done
   if [ -z "$sha" ]; then
