@@ -1,0 +1,15 @@
+// Copyright 2018-2026, University of Colorado Boulder
+
+/**
+ * Possible directions for the magnet in Faraday's Law, magnet can move up, down, left, right,
+ * and along the diagonals of these orientations.
+ *
+ * @author Michael Barlow
+ */
+
+import EnumerationDeprecated from '../../../../phet-core/js/EnumerationDeprecated.js';
+
+const MagnetDirectionEnum = EnumerationDeprecated.byKeys(
+  [ 'LEFT', 'RIGHT', 'UP', 'DOWN', 'UP_LEFT', 'UP_RIGHT', 'DOWN_LEFT', 'DOWN_RIGHT' ]
+);
+export default MagnetDirectionEnum;

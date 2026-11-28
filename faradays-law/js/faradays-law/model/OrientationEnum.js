@@ -1,0 +1,13 @@
+// Copyright 2017-2026, University of Colorado Boulder
+
+/**
+ * Possible Edge types in 'Faradays Law' simulation for when a magnet is colliding with a coil during dragging.
+ *
+ * @author Sam Reid (PhET Interactive Simulations)
+ */
+
+import EnumerationDeprecated from '../../../../phet-core/js/EnumerationDeprecated.js';
+
+const OrientationEnum = EnumerationDeprecated.byKeys( [ 'NS', 'SN' ] );
+
+export default OrientationEnum;
