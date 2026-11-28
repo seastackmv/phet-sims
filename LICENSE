@@ -4,17 +4,17 @@ Each top-level folder keeps the LICENSE file of the project it came from, and
 that file governs the folder's contents.
 
 - Simulations and simulation-specific libraries are licensed under the GNU
-  General Public License version 3 (GPL-3.0). This includes alpha-decay,
-  balloons-and-static-electricity, build-an-atom, charges-and-fields,
-  circuit-construction-kit-common, circuit-construction-kit-dc, collision-lab,
-  nuclear-decay-common, resistance-in-a-wire, rutherford-scattering, shred and
-  tappi. See for example collision-lab/LICENSE.
+  General Public License version 3 (GPL-3.0) in most cases (see for example
+  collision-lab/LICENSE); a few of them use the MIT License.
 
-- The shared libraries and build tools are licensed under the MIT License. This
-  includes assert, axon, babel, bamboo, brand, chipper, dot, griddle, joist,
-  kite, perennial-alias, phet-core, phetcommon, phetmarks,
-  query-string-machine, scenery, scenery-phet, sun, tambo, tandem, twixt,
-  utterance-queue, vegas and vibe. See for example sun/LICENSE.
+- The shared libraries and build tools (for example assert, axon, babel,
+  bamboo, brand, chipper, dot, joist, kite, perennial-alias, phet-core,
+  phetcommon, scenery, scenery-phet, sun, tambo, tandem, twixt and
+  utterance-queue) are licensed under the MIT License. See for example
+  sun/LICENSE.
+
+- The "Source snapshot" table in README.md lists the license of every folder;
+  the LICENSE file in each folder is authoritative.
 
 - sherpa contains third-party libraries, each under its own license; see
   sherpa/LICENSE, sherpa/lib/license.json and sherpa/licenses/.
