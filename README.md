@@ -37,6 +37,14 @@ Each build is a single self-contained HTML file (English only) that works offlin
 Append `?screens=2` (1-based) to open a single screen directly; with a single screen the home screen is skipped.
 `?homeScreen=false` skips the home screen for multi-screen simulations.
 
+## Before and after
+
+| Upstream (adapted-from-phet brand, unmodified) | This repository |
+| --- | --- |
+| ![Collision Lab before](docs/screenshots/collision-lab-before.png) | ![Collision Lab after](docs/screenshots/collision-lab-after.png) |
+| ![Circuit Construction Kit: DC before](docs/screenshots/circuit-construction-kit-dc-before.png) | ![Circuit Construction Kit: DC after](docs/screenshots/circuit-construction-kit-dc-after.png) |
+| ![Alpha Decay before](docs/screenshots/alpha-decay-before.png) | ![Alpha Decay after](docs/screenshots/alpha-decay-after.png) |
+
 ## Source snapshot
 
 Each top-level folder is a [phetsims](https://github.com/phetsims) repository, laid out side by side as in a PhET
@@ -99,7 +107,30 @@ Notes on the snapshot:
 
 GPL-3.0 requires modified versions to say what was changed. Relative to the upstream commits listed above:
 
-- Import only: the folder selection and the reductions described in the notes above.
+- Import: the folder selection and the reductions described in the notes above.
+- Modern theme for the shared user-interface components, so every simulation gets it without simulation-specific
+  edits. The palette and helpers live in `sun/js/ModernTheme.ts`, and `git grep -n -i modern -- sun scenery-phet joist`
+  lists every changed place. The helpers only replace library default colors (black/gray outlines, the classic
+  light-blue button color, light-gray box fills); colors that a simulation sets on purpose, including all physics
+  colour coding (charges, particles, wires, backgrounds), are unchanged.
+  - `scenery-phet`: `PhetFont` uses the system font stack
+    `Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` (was Arial; no web font is loaded).
+    Play/pause/stop buttons use the teal accent (#12a594) with white icons.
+  - `sun` buttons: new `ModernButtonAppearanceStrategy` (default for rectangular and round buttons) draws flat,
+    solid buttons with a 1px outline, 8px corners and a slightly darker 2-3px bottom edge that compresses when
+    pressed; hover and press darken the face. Default light-blue buttons become white with a slate border (#d9d9e0).
+    Rectangular radio buttons are white with a teal outline and light teal tint when selected. Expand/collapse
+    buttons are teal (+) and slate (-) instead of green and orange.
+  - `sun` panels, accordion boxes, combo boxes and carousels: black/gray outlines become #e0e1e6, light-gray fills
+    become #f9f9fb, corners grow to about 12px, and opaque panels get a very soft shadow.
+  - `sun` checkboxes and radio buttons: rounded boxes that fill with teal and show a white check mark; radio buttons
+    are a teal circle with a white dot; unselected outlines are slate (#8b8d98).
+  - `sun` sliders: default thumb is a round 20x20 teal thumb (was 17x34), default tracks are light slate with round
+    ends.
+  - `joist`: light navigation bar (#fcfcfd) with slate text (#1c2024) and a thin separator line, fully opaque screen
+    labels (contrast at least 4.5:1), light home screen with dark titles and a teal selection frame. As before,
+    `?screens=N` with a single screen skips the home screen.
+- Build tooling: `scripts/build-sims.sh` and `scripts/add-repos.sh` (new), and the built files in `dist/`.
 
 The full history of changes is in the git log of this repository.
 
